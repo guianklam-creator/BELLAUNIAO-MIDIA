@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mega Brain em imagens</title>
+<meta name="claude:search" content="Explicação ilustrada, em português, do sistema Mega Brain: ingestão de material, extração de DNA cognitivo, busca RAG híbrida e o Conclave, um conselho de agentes de IA que delibera decisões. Página em preto e branco com diagramas desenhados, fluxo de comandos, chaves de API e arquitetura de pastas, com exemplos para uma construtora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Josefin+Sans:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#111,#f2f2f2);--mut:light-dark(#555,#a9a9a9);--line:light-dark(#d9d9d9,#2c2c2c);--soft:light-dark(#f3f1ee,#171717);--acc:light-dark(#b5462f,#ef7a5f);--inv:light-dark(#111,#f2f2f2);--invk:light-dark(#fff,#0c0c0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}
+p{margin:0 0 1em;max-width:68ch}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+.lab{font-family:"Josefin Sans",sans-serif;font-weight:600;color:var(--mut);font-size:14px;margin-bottom:6px}
+svg{display:block;max-width:100%;height:auto}
+figure{margin:0}figcaption{color:var(--mut);font-size:14px;margin-top:10px}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.92em;background:var(--soft);padding:2px 6px;border-radius:4px;overflow-wrap:anywhere}
+pre,.scroll{overflow-x:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:22px;align-items:center;white-space:nowrap;overflow-x:auto;padding-block:12px;font-family:"Josefin Sans",sans-serif;font-size:15px}
+nav a{color:var(--ink);text-decoration:none;flex:none}nav a:hover{color:var(--acc)}
+nav .brand{display:flex;align-items:center;gap:8px;font-family:Marcellus,serif;font-size:17px}
+@media(max-width:900px){nav{position:static}}
+
+.hero{background:var(--inv);color:var(--invk);border:0;padding:56px 0 48px}
+.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center}
+.hero p{color:light-dark(#cfcfcf,#444);font-size:18px}
+.hero .lab{color:light-dark(#bbb,#555)}
+@media(max-width:820px){.hero .w{grid-template-columns:minmax(0,1fr)}}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:32px}
+.card{background:var(--soft);border-radius:14px;padding:22px}
+.card .n{font-family:Marcellus,serif;font-size:44px;color:var(--acc);line-height:1}
+@media(max-width:820px){.three{grid-template-columns:minmax(0,1fr)}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+
+.dna{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.dna div{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:15px}
+.dna b{display:block;font-family:Marcellus,serif;font-weight:400;font-size:20px;color:var(--acc)}
+@media(max-width:820px){.dna{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:28px;counter-reset:s}
+.step{position:relative;padding:20px 18px 20px 0;border-top:4px solid var(--ink)}
+.step.hot{border-top-color:var(--acc)}
+.step code{display:inline-block;margin:6px 0 10px;font-size:15px;background:var(--inv);color:var(--invk)}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.step{padding-right:0}}
+
+.keys{margin-top:24px;display:grid;gap:12px}
+.key{display:grid;grid-template-columns:200px minmax(0,1fr) 130px;gap:16px;align-items:center;padding:14px 16px;border-radius:10px;background:var(--soft)}
+.key .t{font-family:ui-monospace,Menlo,monospace;font-size:14px;overflow-wrap:anywhere}
+.tag{justify-self:end;font-size:13px;font-family:"Josefin Sans",sans-serif;font-weight:600;padding:4px 10px;border-radius:99px;border:1px solid var(--ink)}
+.tag.req{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(max-width:700px){.key{grid-template-columns:minmax(0,1fr)}.tag{justify-self:start}}
+
+.ex{background:var(--inv);color:var(--invk);border:0}
+.ex .card{background:light-dark(#1d1d1d,#e9e6e1);color:inherit}
+.ex .lab,.ex figcaption,.ex .note{color:light-dark(#aaa,#555)}
+.q{font-family:Marcellus,serif;font-size:clamp(22px,3vw,30px);line-height:1.25;border-left:4px solid var(--acc);padding-left:18px;margin:20px 0}
+.note{font-size:13px}
+footer{padding:28px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+.acc{color:var(--acc)}
+</style>
+</head>
+<body>
+
+<nav><div class="w">
+  <span class="brand"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M11 34V14l9-7v27M20 34V11l10-8v31M26 34V18l7 5v11M3 35q17-2 34-1"/></svg>Bella União</span>
+  <a href="#camadas">3 camadas</a><a href="#dna">DNA cognitivo</a><a href="#conclave">Conclave</a><a href="#fluxo">Comandos</a><a href="#chaves">Chaves de API</a><a href="#arquitetura">Arquitetura</a><a href="#exemplo">Na construtora</a>
+</div></nav>
+
+<header class="hero"><div class="w">
+  <div>
+    <div class="lab">Resumo visual · repositório thiagofinch/mega-brain</div>
+    <h1>Um cérebro externo que pensa com o seu material</h1>
+    <p>O Mega Brain pega vídeos, PDFs e transcrições, extrai o jeito de pensar de quem fala, indexa tudo para busca e coloca um conselho de agentes de IA para debater as suas decisões — usando apenas o que você colocou lá dentro.</p>
+    <p>Roda dentro do Claude Code e guarda tudo no seu próprio computador (local-first).</p>
+  </div>
+  <figure>
+    <svg viewBox="0 0 640 380" role="img" aria-label="Material bruto entra à esquerda, vira conhecimento organizado no cérebro central e sai como decisão debatida pelo conselho à direita" fill="none" stroke="currentColor" stroke-width="2" font-family="Josefin Sans, sans-serif" font-size="14">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+      <!-- inputs -->
+      <rect x="20" y="40" width="96" height="64" rx="8"/><path d="M58 58v28l24-14z" fill="currentColor"/>
+      <text x="68" y="124" text-anchor="middle" fill="currentColor" stroke="none">vídeo</text>
+      <path d="M30 156h64l14 14v54H30z"/><path d="M94 156v14h14"/><path d="M42 186h52M42 198h52M42 210h36"/>
+      <text x="68" y="246" text-anchor="middle" fill="currentColor" stroke="none">PDF</text>
+      <rect x="24" y="276" width="88" height="52" rx="8"/><path d="M36 292h64M36 304h50M36 316h58"/>
+      <text x="68" y="348" text-anchor="middle" fill="currentColor" stroke="none">transcrição</text>
+      <path d="M130 72C180 72 180 180 222 186M130 190h92M130 302C180 302 180 200 222 196" marker-end="url(#ah)"/>
+      <!-- brain -->
+      <g stroke="#ef7a5f" stroke-width="2.4">
+        <path d="M320 90c-40-30-96-4-92 40-30 14-30 66 4 80-8 44 44 74 88 50z"/>
+        <path d="M320 90c40-30 96-4 92 40 30 14 30 66-4 80 8 44-44 74-88 50z"/>
+        <path d="M320 90v170M270 128c18 6 26 20 24 36M262 200c20-4 34 6 40 22M370 128c-18 6-26 20-24 36M378 200c-20-4-34 6-40 22"/>
+      </g>
+      <text x="320" y="304" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">DNA + RAG</text>
+      <path d="M432 186h52" marker-end="url(#ah)"/>
+      <!-- council -->
+      <circle cx="560" cy="186" r="44"/>
+      <circle cx="560" cy="122" r="13"/><circle cx="506" cy="218" r="13"/><circle cx="614" cy="218" r="13"/>
+      <path d="M546 186l10 10 18-22" stroke="#ef7a5f" stroke-width="3"/>
+      <text x="560" y="268" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">Conclave</text>
+      <text x="560" y="288" text-anchor="middle" fill="currentColor" stroke="none">decisão com fontes</text>
+    </svg>
+  </figure>
+</div></header>
+
+<section id="camadas"><div class="w">
+  <div class="lab">Como funciona</div>
+  <h2>Três camadas, uma em cima da outra</h2>
+  <p>Cada camada usa o resultado da anterior. Sem ingestão não há busca; sem busca o conselho não tem em que se apoiar.</p>
+  <div class="three">
+    <div class="card">
+      <svg viewBox="0 0 300 150" role="img" aria-label="Funil: material entra, é transcrito e fatiado em pedaços" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M40 20h220l-80 60v40h-60V80z"/>
+        <rect x="60" y="6" width="30" height="22" rx="3"/><rect x="130" y="2" width="30" height="22" rx="3"/><rect x="200" y="8" width="30" height="22" rx="3"/>
+        <g stroke="var(--acc)" stroke-width="2.4"><rect x="80" y="130" width="22" height="14"/><rect x="110" y="130" width="22" height="14"/><rect x="140" y="130" width="22" height="14"/><rect x="170" y="130" width="22" height="14"/><rect x="200" y="130" width="22" height="14"/></g>
+      </svg>
+      <div class="n">1</div><h3>Ingestão (pipeline MCE)</h3>
+      <p>Você envia um link de vídeo, PDF, transcrição ou arquivo com <code>/ingest</code>. O sistema transcreve, organiza, corta em pedaços com sentido e extrai o DNA cognitivo.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 150" role="img" aria-label="Lupa sobre pontos ligados: busca por significado somada à busca por palavras" fill="none" stroke="currentColor" stroke-width="2">
+        <g fill="currentColor" stroke="none"><circle cx="40" cy="40" r="5"/><circle cx="90" cy="24" r="5"/><circle cx="70" cy="90" r="5"/><circle cx="130" cy="60" r="5"/><circle cx="40" cy="128" r="5"/><circle cx="110" cy="120" r="5"/></g>
+        <path d="M40 40L90 24L130 60L70 90L40 128M70 90L110 120M40 40L70 90" stroke-width="1.2"/>
+        <circle cx="210" cy="66" r="40" stroke="var(--acc)" stroke-width="3"/><path d="M238 96l34 34" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/>
+        <text x="210" y="62" text-anchor="middle" fill="currentColor" stroke="none" font-family="Josefin Sans" font-size="13">sentido</text>
+        <text x="210" y="80" text-anchor="middle" fill="currentColor" stroke="none" font-family="Josefin Sans" font-size="13">+ termos</text>
+      </svg>
+      <div class="n">2</div><h3>RAG — busca híbrida</h3>
+      <p>O conhecimento é indexado para busca por significado (vetorial) junto com busca por palavras (BM25). Você pergunta pela intenção e cada resposta cita a fonte.</p>
+    </div>
+    <div class="card">
+      <svg viewBox="0 0 300 150" role="img" aria-label="Três conselheiros em volta de uma mesa redonda debatendo" fill="none" stroke="currentColor" stroke-width="2">
+        <ellipse cx="150" cy="96" rx="90" ry="28"/>
+        <circle cx="70" cy="44" r="16"/><path d="M48 80q22-22 44 0"/>
+        <circle cx="150" cy="30" r="16" stroke="var(--acc)" stroke-width="2.6"/><path d="M128 64q22-22 44 0" stroke="var(--acc)" stroke-width="2.6"/>
+        <circle cx="230" cy="44" r="16"/><path d="M208 80q22-22 44 0"/>
+        <path d="M96 30h18l-6 8M186 30h18l-6 8" stroke-width="1.6"/>
+      </svg>
+      <div class="n">3</div><h3>Conclave</h3>
+      <p>Um conselho de agentes debate a sua pergunta usando somente o que você ingeriu. Nada de achismo: cada posição vem com evidência citada da sua base.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="dna"><div class="w">
+  <div class="split">
+    <div>
+      <div class="lab">Camada 1, em detalhe</div>
+      <h2>O “DNA cognitivo” em 10 partes</h2>
+      <p>Não é só um resumo do conteúdo. O sistema tenta capturar <em>como</em> o especialista pensa, para depois responder no estilo e com os critérios dele.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 520 200" role="img" aria-label="Uma hélice de DNA com dez ligações, uma para cada parte do DNA cognitivo" fill="none" stroke="currentColor" stroke-width="2.4">
+        <path d="M20 40C80 40 80 160 140 160S200 40 260 40 320 160 380 160 440 40 500 40"/>
+        <path d="M20 160C80 160 80 40 140 40S200 160 260 160 320 40 380 40 440 160 500 160" stroke="var(--acc)"/>
+        <g stroke-width="1.6"><path d="M44 52v96M92 84v32M116 58v84M164 58v84M188 84v32M236 52v96M284 52v96M332 84v32M356 58v84M404 58v84"/></g>
+      </svg>
+    </figure>
+  </div>
+  <div class="dna" id="dnaList"></div>
+</div></section>
+
+<section id="conclave"><div class="w">
+  <div class="lab">Camada 3, a principal</div>
+  <h2>O Conclave: um conselho que discute antes de responder</h2>
+  <div class="split">
+    <figure>
+      <svg viewBox="0 0 520 380" role="img" aria-label="A pergunta entra no centro; o Crítico Metodológico, o Advogado do Diabo e o Sintetizador debatem em volta, consultando a base de conhecimento; o Sintetizador entrega a recomendação" fill="none" stroke="currentColor" stroke-width="2" font-family="Josefin Sans, sans-serif" font-size="14">
+        <defs><marker id="ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor" stroke="none"/></marker></defs>
+        <rect x="190" y="150" width="140" height="64" rx="10" stroke="var(--acc)" stroke-width="2.6"/>
+        <text x="260" y="178" text-anchor="middle" fill="currentColor" stroke="none" font-size="16">sua pergunta</text>
+        <text x="260" y="198" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">/conclave "…"</text>
+        <!-- critic -->
+        <circle cx="90" cy="70" r="26"/><path d="M78 66h24M90 54v24" stroke-width="1.6"/>
+        <text x="90" y="118" text-anchor="middle" fill="currentColor" stroke="none">Crítico</text><text x="90" y="134" text-anchor="middle" fill="currentColor" stroke="none">Metodológico</text>
+        <!-- devil -->
+        <circle cx="430" cy="70" r="26"/><path d="M416 52l6 10M444 52l-6 10M418 80h24" stroke-width="1.6"/>
+        <text x="430" y="118" text-anchor="middle" fill="currentColor" stroke="none">Advogado</text><text x="430" y="134" text-anchor="middle" fill="currentColor" stroke="none">do Diabo</text>
+        <!-- synth -->
+        <circle cx="260" cy="300" r="26" stroke="var(--acc)" stroke-width="2.6"/><path d="M246 300h28M260 286v28" stroke="var(--acc)" stroke-width="1.6"/>
+        <text x="260" y="350" text-anchor="middle" fill="currentColor" stroke="none">Sintetizador</text>
+        <path d="M118 88L188 152M402 88L332 152M260 216v54" marker-end="url(#ac)"/>
+        <path d="M120 70h280" stroke-dasharray="5 6" marker-end="url(#ac)"/>
+        <text x="260" y="62" text-anchor="middle" fill="currentColor" stroke="none" font-size="13">debatem entre si</text>
+        <!-- base -->
+        <path d="M40 250h120v70H40z"/><path d="M40 266h120M40 282h120M40 298h120" stroke-width="1"/>
+        <text x="100" y="342" text-anchor="middle" fill="currentColor" stroke="none">sua base</text>
+        <path d="M160 270L232 290" stroke-dasharray="4 5" marker-end="url(#ac)"/>
+        <path d="M100 246V146" stroke-dasharray="4 5" marker-end="url(#ac)"/>
+        <!-- output -->
+        <path d="M290 300h110" marker-end="url(#ac)"/>
+        <rect x="404" y="270" width="100" height="60" rx="8"/><path d="M420 292h68M420 306h50" stroke-width="1.4"/>
+        <text x="454" y="350" text-anchor="middle" fill="currentColor" stroke="none">recomendação</text>
+      </svg>
+      <figcaption>Cada conselheiro só pode usar o conhecimento da sua base. Se faltar dado, ele precisa dizer que falta.</figcaption>
+    </figure>
+    <div>
+      <div class="three" style="grid-template-columns:minmax(0,1fr);margin-top:0;gap:14px" id="roles"></div>
+      <p style="margin-top:18px">No final, a resposta mostra <b>qual contexto foi usado</b>: conhecimento de especialistas, dados da empresa, notas pessoais e se havia números reais.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="fluxo"><div class="w">
+  <div class="lab">Na prática</div>
+  <h2>Os quatro comandos do dia a dia</h2>
+  <p>O fluxo típico é: ingerir → processar → decidir. O briefing mostra o estado do sistema a qualquer momento.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section id="chaves"><div class="w">
+  <div class="lab">O que precisa para rodar</div>
+  <h2>Três chaves são obrigatórias; o resto é opcional</h2>
+  <p>Ficam no arquivo <code>.env</code>, que nunca vai para o repositório. Também é preciso ter Claude Code, Node.js 18+, Python 3.10+ e Git.</p>
+  <div class="keys" id="keys"></div>
+  <p class="note" style="margin-top:14px;color:var(--mut)">A chave do Gemini só é necessária na prática se você for ingerir vídeo. A maioria dos provedores tem plano gratuito para começar.</p>
+</div></section>
+
+<section id="arquitetura"><div class="w">
+  <div class="split">
+    <figure>
+      <svg viewBox="0 0 520 330" role="img" aria-label="Pastas do projeto: engine, agents, knowledge, workspace, .claude e docs, com o conhecimento separado em três baldes isolados" fill="none" stroke="currentColor" stroke-width="2" font-family="Josefin Sans, sans-serif" font-size="14">
+        <path d="M30 30h50l10 12h60v26H30z"/><text x="40" y="62" fill="currentColor" stroke="none">mega-brain/</text>
+        <path d="M50 70v222M50 96h30M50 136h30M50 176h30M50 216h30M50 256h30M50 292h30" stroke-width="1.4"/>
+        <g fill="currentColor" stroke="none">
+          <text x="88" y="101">engine/ — Python: pipeline, RAG, JARVIS</text>
+          <text x="88" y="141">agents/ — agentes e o Conclave</text>
+          <text x="88" y="181" fill="var(--acc)">knowledge/ — sua base indexada</text>
+          <text x="88" y="221" fill="var(--acc)">workspace/ — dados do negócio</text>
+          <text x="88" y="261">.claude/ — comandos e hooks</text>
+          <text x="88" y="297">docs/ — guias</text>
+        </g>
+      </svg>
+    </figure>
+    <div>
+      <div class="lab">Arquitetura</div>
+      <h2>Baldes separados, sem misturar</h2>
+      <p>O conhecimento fica em três “baldes” isolados, cada um com seu próprio índice de busca:</p>
+      <svg viewBox="0 0 420 130" role="img" aria-label="Três baldes: especialistas externos, dados do negócio, notas pessoais" fill="none" stroke="currentColor" stroke-width="2" font-family="Josefin Sans, sans-serif" font-size="14">
+        <g><path d="M20 20h100l-10 80H30z"/><text x="70" y="122" text-anchor="middle" fill="currentColor" stroke="none">especialistas</text><text x="70" y="64" text-anchor="middle" fill="currentColor" stroke="none" font-family="Marcellus" font-size="22">B1</text></g>
+        <g stroke="var(--acc)"><path d="M160 20h100l-10 80H170z"/><text x="210" y="122" text-anchor="middle" fill="currentColor" stroke="none">seu negócio</text><text x="210" y="64" text-anchor="middle" fill="var(--acc)" stroke="none" font-family="Marcellus" font-size="22">B2</text></g>
+        <g><path d="M300 20h100l-10 80H310z"/><text x="350" y="122" text-anchor="middle" fill="currentColor" stroke="none">notas pessoais</text><text x="350" y="64" text-anchor="middle" fill="currentColor" stroke="none" font-family="Marcellus" font-size="22">B3</text></g>
+      </svg>
+      <p style="margin-top:16px">Ao abrir um Conclave você escolhe quais baldes ele pode ler — por exemplo, só especialistas para estudar, ou especialistas + negócio para decidir algo da empresa.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="exemplo" class="ex"><div class="w">
+  <div class="lab">Exemplo ilustrativo · não são dados reais</div>
+  <h2>Como isso poderia servir à Bella União</h2>
+  <p>Engenharia, arquitetura e interiores geram muito material que hoje fica espalhado. A ideia seria colocá-lo nos baldes certos e perguntar ao conselho.</p>
+  <div class="three">
+    <div class="card"><div class="lab">B1 · especialistas</div><h3>O que ingerir</h3><p>Palestras e cursos de gestão de obras, normas técnicas em PDF, vídeos de marketing imobiliário e de arquitetos de referência.</p></div>
+    <div class="card"><div class="lab">B2 · negócio</div><h3>O que ingerir</h3><p>Orçamentos e cronogramas de obras passadas, propostas enviadas, métricas das redes sociais e perguntas frequentes de clientes.</p></div>
+    <div class="card"><div class="lab">Conclave · modo negócio</div><h3>O que perguntar</h3><p>Decisões de investimento, preço, mídia e expansão — com a resposta mostrando de onde veio cada argumento.</p></div>
+  </div>
+  <p class="q">/conclave "Vale a pena dobrar o investimento em vídeos de obra no Instagram no próximo trimestre?"</p>
+  <p class="note">O Crítico checaria se há dados reais de retorno das redes; o Advogado do Diabo apontaria riscos (custo de produção, prazo das obras); o Sintetizador fecharia uma recomendação com as fontes.</p>
+</div></section>
+
+<footer><div class="w">Resumo feito a partir do README do repositório thiagofinch/mega-brain e do arquivo <code>conclave.md</code> incluídos no projeto BELLAUNIAO-MIDIA.</div></footer>
+
+<script>
+{
+const dna=[["Filosofias","no que acredita"],["Modelos mentais","como enxerga o mundo"],["Heurísticas","atalhos de decisão"],["Frameworks","estruturas que usa"],["Metodologias","passo a passo"],["Padrões de comportamento","o que repete"],["Hierarquia de valores","o que vem primeiro"],["Voz","como fala"],["Obsessões","temas recorrentes"],["Paradoxos","contradições que sustenta"]];
+document.getElementById('dnaList').innerHTML=dna.map((d,i)=>`<div><b>${i+1}</b>${d[0]}<br><span style="color:var(--mut);font-size:14px">${d[1]}</span></div>`).join('');
+
+const roles=[["Crítico Metodológico","Confere se o raciocínio e as evidências se sustentam. Aponta buracos e dados que faltam."],["Advogado do Diabo","Defende o lado contrário de propósito, para expor riscos e pontos cegos."],["Sintetizador","Junta o que sobreviveu ao debate e entrega uma recomendação clara, com fontes."]];
+document.getElementById('roles').innerHTML=roles.map((r,i)=>`<div class="card" style="padding:16px 18px${i==2?';outline:2px solid var(--acc)':''}"><h3 style="margin-bottom:4px">${r[0]}</h3><p style="margin:0">${r[1]}</p></div>`).join('');
+
+const steps=[["Ingerir","/ingest <fonte>","Coloca material novo na fila: link de vídeo, PDF, transcrição ou arquivo.",0],["Processar","/process-jarvis","Transcreve, fatia, extrai o DNA e indexa no RAG.",0],["Decidir","/conclave \"pergunta\"","Abre o conselho para deliberar com base no que foi processado.",1],["Acompanhar","/jarvis-briefing","Mostra o que já foi processado, agentes ativos e a fila.",0]];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="step${s[3]?' hot':''}"><h3>${s[0]}</h3><code>${esc(s[1])}</code><p>${s[2]}</p></div>`).join('');
+
+const keys=[["ANTHROPIC_API_KEY","Cérebro principal: processamento, agentes, Conclave e extração de DNA.","obrigatória"],["OPENAI_API_KEY","Transcrição de áudio e vídeo (Whisper) e embeddings da busca.","obrigatória"],["GEMINI_API_KEY","Análise visual de vídeo: identifica quem fala e o assunto.","obrigatória"],["VOYAGE_API_KEY","Alternativa de embeddings para a busca.","recomendada"],["ELEVENLABS_API_KEY","Voz do JARVIS (texto para fala).","opcional"],["DEEPGRAM_API_KEY","Ouvir comandos por voz.","opcional"],["ASSEMBLYAI_API_KEY","Transcrição na nuvem separando quem falou o quê.","opcional"]];
+document.getElementById('keys').innerHTML=keys.map(k=>`<div class="key"><span class="t">${k[0]}</span><span>${k[1]}</span><span class="tag${k[2]=='obrigatória'?' req':''}">${k[2]}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
